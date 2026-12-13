@@ -1,7 +1,9 @@
+from collections.abc import AsyncIterator
+
 import httpx
 
 from app.inference.models import CompletionRequest, CompletionResult
-from app.providers.chat_completions import post_chat_completions
+from app.providers.chat_completions import post_chat_completions, stream_chat_completions
 
 
 class OllamaProvider:
@@ -25,3 +27,13 @@ class OllamaProvider:
             request=request,
             provider=self.name,
         )
+
+    async def stream(self, request: CompletionRequest) -> AsyncIterator[str]:
+        async for chunk in stream_chat_completions(
+            self._client,
+            base_url=self.base_url,
+            headers={},
+            request=request,
+            provider=self.name,
+        ):
+            yield chunk

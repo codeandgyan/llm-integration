@@ -22,9 +22,10 @@ uv run uvicorn app.main:app --reload
 
 - `GET /health` — the process is up.
 - `GET /v1/providers` — registered provider names.
-- `POST /v1/chat` — JSON body with `messages` and optional `provider` and `model`. Omitted values use the configured defaults. `messages` must contain at least one item, and each `role` is `system`, `user`, or `assistant`.
+- `POST /v1/chat` — JSON body with `messages` and optional `provider` and `model`. Omitted values use the configured defaults. `messages` must contain at least one item, and each `role` is `system`, `user`, or `assistant`. The response is one JSON object with the full assistant text.
+- `POST /v1/chat/stream` — the same JSON body. The response is Server-Sent Events: one `data: {"content": "..."}` event per text chunk, then `data: {"done": true}`.
 
-Unknown providers return 404. A registered provider that is missing credentials returns 503. Provider failures, including timeouts, return 502. Each of those responses uses `error`, `message`, and `provider`.
+Unknown providers return 404. A registered provider that is missing credentials returns 503. Provider failures, including timeouts, return 502. Each of those responses uses `error`, `message`, and `provider`. The stream endpoint uses those same statuses when the failure happens before the first event.
 
 ## Test
 
