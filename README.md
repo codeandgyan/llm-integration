@@ -1,6 +1,6 @@
 # LLM Integration
 
-FastAPI app that routes chat requests through a provider registry. Settings, logging, and one shared HTTP client are in place. The app boots without provider API keys. Ollama is always registered and calls `{OLLAMA_BASE_URL}/v1` (default `http://localhost:11434/v1`) with no API key. Groq is registered when `GROQ_API_KEY` is set, and chat requests for Groq return 503 until that key is present.
+FastAPI app that routes chat requests through a provider registry. Settings, logging, and one shared HTTP client are in place. The app boots without provider API keys. Ollama is always registered and calls `{OLLAMA_BASE_URL}/v1` (default `http://localhost:11434/v1`) with no API key. Groq is registered when `GROQ_API_KEY` is set, and chat requests for Groq return 503 until that key is present. OpenRouter is registered when `OPENROUTER_API_KEY` is set and calls `OPENROUTER_BASE_URL` (default `https://openrouter.ai/api/v1`). `OPENROUTER_SITE_URL` and `OPENROUTER_APP_NAME`, when set, are sent as `HTTP-Referer` and `X-Title`. Chat requests for OpenRouter return 503 until the key is present.
 
 ## Setup
 
