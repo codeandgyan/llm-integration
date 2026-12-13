@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.exception_handlers import register_exception_handlers
 from app.api.routes import router
 from app.core.config import Settings, get_settings
 from app.core.http import create_http_client
@@ -27,6 +28,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await client.aclose()
 
     app = FastAPI(title="LLM Integration", lifespan=lifespan)
+    register_exception_handlers(app)
     app.include_router(router)
     return app
 

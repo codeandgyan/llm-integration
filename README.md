@@ -1,6 +1,6 @@
 # LLM Integration
 
-FastAPI boilerplate for an LLM integration layer. Settings, logging, and one shared HTTP client are in place. `GET /health` reports that the process is up. The app boots without provider API keys.
+FastAPI app that routes chat requests through a provider registry. Settings, logging, and one shared HTTP client are in place. The app boots without provider API keys. No providers are registered yet, so `GET /v1/providers` is empty until one is added.
 
 ## Setup
 
@@ -17,6 +17,14 @@ uv run uvicorn app.main:app --reload
 ```
 
 `GET /health` returns 200 when the process is up.
+
+## API
+
+- `GET /health` — the process is up.
+- `GET /v1/providers` — registered provider names.
+- `POST /v1/chat` — JSON body with `messages` and optional `provider` and `model`. Omitted values use the configured defaults. `messages` must contain at least one item, and each `role` is `system`, `user`, or `assistant`.
+
+Unknown providers return 404. A registered provider that is missing credentials returns 503. Provider failures, including timeouts, return 502. Each of those responses uses `error`, `message`, and `provider`.
 
 ## Test
 
