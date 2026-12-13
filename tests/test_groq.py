@@ -50,9 +50,9 @@ async def test_groq_is_registered_only_when_the_api_key_is_set() -> None:
         with_key = await client.get("/v1/providers")
 
     assert without_key.status_code == 200
-    assert without_key.json() == {"providers": []}
+    assert without_key.json() == {"providers": ["ollama"]}
     assert with_key.status_code == 200
-    assert with_key.json() == {"providers": ["groq"]}
+    assert with_key.json() == {"providers": ["groq", "ollama"]}
 
 
 async def test_groq_chat_posts_the_chat_completions_request(

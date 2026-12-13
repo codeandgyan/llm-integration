@@ -60,7 +60,7 @@ async def test_lifespan_client_is_open_then_closed() -> None:
     assert application.state.http_client.is_closed is True
 
 
-async def test_registry_is_empty_at_startup() -> None:
+async def test_registry_registers_ollama_at_startup() -> None:
     application = create_app(_settings())
 
     async with _running(application) as client:
@@ -68,7 +68,7 @@ async def test_registry_is_empty_at_startup() -> None:
         registry = application.state.registry
 
     assert isinstance(registry, ProviderRegistry)
-    assert registry.names() == []
+    assert registry.names() == ["ollama"]
 
 
 def test_unknown_provider_raises_provider_not_found() -> None:

@@ -57,17 +57,16 @@ def _user_message(content: str = "Hi") -> dict[str, str]:
     return {"role": "user", "content": content}
 
 
-async def test_providers_list_is_empty_until_one_is_registered() -> None:
+async def test_providers_list_includes_registered_names() -> None:
     application = create_app(_settings())
 
     async with _running(application) as client:
-        empty = await client.get("/v1/providers")
-        application.state.registry.register(FakeProvider(name="ollama"))
+        initial = await client.get("/v1/providers")
         application.state.registry.register(FakeProvider(name="groq"))
         listed = await client.get("/v1/providers")
 
-    assert empty.status_code == 200
-    assert empty.json() == {"providers": []}
+    assert initial.status_code == 200
+    assert initial.json() == {"providers": ["ollama"]}
     assert listed.status_code == 200
     assert listed.json() == {"providers": ["groq", "ollama"]}
 
