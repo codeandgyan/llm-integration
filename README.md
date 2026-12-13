@@ -1,6 +1,6 @@
 # LLM Integration
 
-FastAPI app that routes chat requests through a provider registry. Settings, logging, and one shared HTTP client are in place. The app boots without provider API keys. No providers are registered yet, so `GET /v1/providers` is empty until one is added.
+FastAPI app that routes chat requests through a provider registry. Settings, logging, and one shared HTTP client are in place. The app boots without provider API keys. Groq is registered when `GROQ_API_KEY` is set, and chat requests for Groq return 503 until that key is present.
 
 ## Setup
 
