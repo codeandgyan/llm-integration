@@ -6,9 +6,10 @@ FastAPI app that routes chat requests through a provider registry. Settings, log
 
 ```bash
 uv sync
+cp .env.example .env
 ```
 
-Copy `.env.example` to `.env` and set the keys for the providers you use. The app boots without those keys.
+Then set the keys in `.env` for the providers you use. The app boots without those keys.
 
 ## Run
 
